@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Doctor Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="{{ url_for('explore') }}">Doctor Finder</a>
+        </div>
+        <nav class="main-nav">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}" class="nav-btn-register">Register</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Find and Book Your Doctor</h1>
+                <p class="hero-subtitle">Get access to trusted specialists and book appointments online, anytime.</p>
+                <a class="hero-btn" href="{{ url_for('explore') }}">Explore Now</a>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2025 Doctor Finder. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

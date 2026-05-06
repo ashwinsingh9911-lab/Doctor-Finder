@@ -1,0 +1,51 @@
+<div id="ai-chat-widget">
+  <div id="chat-header">Need Help? Ask AI!</div>
+  <div id="chat-body" style="height:300px; overflow-y:auto; border:1px solid #ccc; padding:10px;"></div>
+  <input type="text" id="ai-input" placeholder="Describe your symptoms..." />
+  <button id="ai-send">Send</button>
+</div>
+
+<script>
+async function loadChatHistory() {
+  const response = await fetch('/get_chat_history');
+  if (!response.ok) return;
+  const history = await response.json();
+  const chatBody = document.getElementById('chat-body');
+  chatBody.innerHTML = ''; // Clear current chat
+
+  history.forEach(entry => {
+    const div = document.createElement('div');
+    div.textContent = (entry.role === 'user' ? "You: " : "AI: ") + entry.message;
+    chatBody.appendChild(div);
+  });
+  chatBody.scrollTop = chatBody.scrollHeight; // Scroll to bottom
+}
+
+async function sendMessage() {
+  const input = document.getElementById('ai-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const chatBody = document.getElementById('chat-body');
+  const userDiv = document.createElement('div');
+  userDiv.textContent = "You: " + msg;
+  chatBody.appendChild(userDiv);
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  input.value = '';
+
+  const response = await fetch('/ai_assistant_chat', {
+    method: 'POST',
+    body: JSON.stringify({ question: msg }),
+    headers: { 'Content-Type': 'application/json' }
+  });
+  const data = await response.json();
+  const aiDiv = document.createElement('div');
+  aiDiv.textContent = "AI: " + data.answer;
+  chatBody.appendChild(aiDiv);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+window.onload = loadChatHistory;
+document.getElementById('ai-send').addEventListener('click', sendMessage);
+</script>

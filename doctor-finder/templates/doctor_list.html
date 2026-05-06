@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ specialty }} Doctors in {{ city }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+           body {
+            background: #00356a;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .search-filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            background: #eaf6fb;
+            padding: 18px 24px 14px 24px;
+            border-radius: 14px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 12px #e3edf5;
+        }
+        .search-filter-bar input[type="text"] {
+            flex: 2;
+            font-size: 1.1em;
+            padding: 11px 16px;
+            border-radius: 8px;
+            border: 1.5px solid #b8deea;
+            outline: none;
+            margin-right: 8px;
+            background: #fff;
+        }
+        .search-filter-bar select {
+            flex: 1;
+            font-size: 1.07em;
+            padding: 10px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #b8deea;
+            background: #fff;
+        }
+        .search-filter-bar label {
+            font-size: 1em;
+            color: #007ba7;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+{% include 'nav.html' %}
+<div class="container">
+    <div class="hero-banner">
+        <h2>{{ specialty }} Doctors in {{ city }}</h2>
+    </div>
+
+    
+
+    <div class="doctor-list">
+    {% for doctor in doctors %}
+        <div class="doctor-card">
+            <img src="{{ doctor.profile_pic }}" alt="{{ doctor.name }}">
+            <h3>{{ doctor.name }}</h3>
+            <div class="pill pill-specialty">{{ doctor.specialty }}</div>
+            <div class="pill pill-language">{{ doctor.languages }}</div>
+            <div>{{ doctor.hospital }}</div>
+            <div class="doctor-footer">
+                <span style="color:#ee2781;font-size:1.02em;">₹{{ doctor.consultation_fee }}</span> &middot;
+                <a href="{{ url_for('doctor_profile', doc_id=doctor.id) }}">View full profile</a>
+                {% if session.get('user') %}
+                    <br>
+                    <a class="consult-btn" href="{{ url_for('save_doctor', doctor_id=doctor.id) }}">Save Doctor</a>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:38px;"><a href="{{ url_for('choose_city', specialty=specialty) }}">&#8592; Back to Cities</a></div>
+</div>
+
+<script>
+document.getElementById('nameFilter').addEventListener('input', filterDoctors);
+document.getElementById('specialtyFilter').addEventListener('change', filterDoctors);
+document.getElementById('cityFilter').addEventListener('change', filterDoctors);
+
+function filterDoctors() {
+    let q = document.getElementById('nameFilter').value.toLowerCase();
+    let s = document.getElementById('specialtyFilter').value.toLowerCase();
+    let c = document.getElementById('cityFilter').value.toLowerCase();
+    document.querySelectorAll(".doctor-card").forEach(card => {
+        let show = true;
+        let docName = card.querySelector("h3").textContent.toLowerCase();
+        let docSpec = card.querySelector(".pill-specialty").textContent.toLowerCase();
+        let docCity = card.innerHTML.toLowerCase();
+        if (q && !docName.includes(q)) show = false;
+        if (s && docSpec != s) show = false;
+        if (c && !docCity.includes('>'+c+'<') && !docCity.endsWith('>'+c+'</div>')) show = false;
+        card.style.display = show ? "" : "none";
+    });
+}
+</script>
+<footer>
+  <div class="footer-links" style="padding:18px 0;text-align:center;">
+    <a href="/privacy">Privacy Policy</a>
+    <span style="margin:0 12px;">|</span>
+    <a href="/terms">Terms & Conditions</a>
+    <span style="margin:0 12px;">|</span>
+    <a href="{{ url_for('doctor_join_redirect') }}" style="font-weight:bold;color:#009bd6;">
+      Are you a doctor? Join us!
+    </a>
+  </div>
+  <div class="footer-copy" style="color:#aaa;font-size:0.95em;margin-top:6px;">&copy; 2025 Your Medical App</div>
+</footer>
+
+</body>
+</html>

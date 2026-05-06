@@ -1,0 +1,142 @@
+{
+    "amrita": [
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "i am having hard time breathing"
+        },
+        {
+            "role": "assistant",
+            "message": "Thank you for sharing your concern. Shortness of breath can be due to a range of reasons, including respiratory conditions like asthma or chronic obstructive pulmonary disease (COPD). It could also indicate other health issues such as heart failure or anxiety disorders. If these symptoms persist or worsen, it's important to consult with a primary care physician or a cardiologist, depending on your situation. In the meantime, try to breathe deeply and regularly, and if you're experiencing chest pain or pressure that lasts more than a few minutes, seek medical attention immediately."
+        },
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "i am having cough"
+        },
+        {
+            "role": "assistant",
+            "message": "Hi there! If you are experiencing a persistent cough, it could be due to a common cold or allergy. You might consider seeing an ear-nose-throat specialist if symptoms persist longer than a few weeks or worsen over time. They can help determine the underlying cause and provide appropriate treatment options. Feel free to ask any questions!"
+        },
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "i am having feaver"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello there! It's great to hear from you! If your fever is accompanied by other symptoms like a cough, sore throat, or body aches, it could be a sign of the common cold. However, if the fever is very high (over 103) or lasts for more than two days, it's important to seek medical attention. For colds and other viral infections, primary care physicians usually manage symptoms with rest, hydration, and over-the-counter medications. If the fever persists despite these measures, you may want to consult a pediatrician or internist. Please let me know if I can help further!"
+        },
+        {
+            "role": "user",
+            "message": "i am having knee pain"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello there! How are you feeling today? It sounds like you might be experiencing something called patellofemoral pain syndrome, which is a common cause of knee pain around the kneecap. If this is the case, you might benefit from exercises to strengthen your quadriceps and hamstrings. You can consult with an orthopedic surgeon for more guidance. Take care! [End] "
+        }
+    ],
+    "ash": [
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "my teeth hurts"
+        },
+        {
+            "role": "assistant",
+            "message": "This is likely due to a dental issue such as a cavity or tooth sensitivity, which can be treated by a dentist. Please consider visiting a dentist for proper evaluation and treatment."
+        },
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "i am having cold"
+        },
+        {
+            "role": "assistant",
+            "message": "Sorry to hear that you are feeling unwell! A common cold is usually caused by a viral infection and can be contagious. The symptoms typically include runny nose, sore throat, cough, headache, and fatigue. If the symptoms persist or worsen, it may be best to consult with a general practitioner or pulmonologist for further evaluation. In the meantime, make sure you are getting enough rest and drinking plenty of fluids."
+        },
+        {
+            "role": "user",
+            "message": "hi"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello! I'm your medical assistant. Please tell me your symptoms, and I'll try to suggest which kind of doctor may be appropriate for you."
+        },
+        {
+            "role": "user",
+            "message": "i am having cold"
+        },
+        {
+            "role": "assistant",
+            "message": "Hello there! It sounds like you might have the common cold. If your symptoms persist, it's always a good idea to consult with a general practitioner or even an ear, nose, and throat specialist for further evaluation. In the meantime, drink plenty of fluids, rest, and try over-the-counter medications like pain relievers or decongestants. Let me know if you need anything else!"
+        }
+    ]
+}

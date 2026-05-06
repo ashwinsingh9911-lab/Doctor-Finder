@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Registration Request</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+          body {
+            background: #00356a;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .register-container {
+            max-width: 490px;
+            margin: 38px auto 0 auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px #e3edf5;
+            padding: 32px 24px 28px 24px;
+            text-align: center;
+        }
+        .register-container h2 {
+            color: #009bd6;
+            margin-bottom: 11px;
+            font-size: 1.7em;
+        }
+        .register-container p {
+            color: #777;
+            font-size: 1.06em;
+            margin-bottom: 18px;
+        }
+        .form-group {
+            text-align:left;
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #225;
+            font-size:1.03em;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 10px;
+            border: 1.4px solid #b8deea;
+            border-radius: 9px;
+            background: #f9fdff;
+            font-size: 1em;
+            outline:none;
+            margin-bottom: 3px;
+            transition: border 0.17s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #009bd6;
+        }
+        .register-btn {
+            background: #009bd6;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            padding: 13px 32px;
+            font-size: 1.09em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.18s;
+            margin-top: 6px;
+        }
+        .register-btn:hover { background: #0075a5; }
+        .success-message {
+            color: #26894e;
+            background: #e8fbe7;
+            border: 1.2px solid #baf5ce;
+            padding: 13px 10px;
+            border-radius: 8px;
+            margin: 20px 0 12px 0;
+            font-weight: 500;
+        }
+        .error-message {
+            color: #c61f1f;
+            background: #ffe7e7;
+            border: 1.2px solid #edc2c2;
+            padding: 13px 10px;
+            border-radius: 8px;
+            margin: 20px 0 12px 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    {% include 'nav.html' %}
+    <div class="container">
+        <div class="register-container">
+            <h2>Join as a Doctor</h2>
+            <p>Fill the form below to request joining our network.<br>
+            Your details will be securely reviewed by admin.</p>
+
+            {% if success_message %}
+                <div class="success-message">{{ success_message }}</div>
+            {% endif %}
+            {% if error_message %}
+                <div class="error-message">{{ error_message }}</div>
+            {% endif %}
+
+            <form action="{{ url_for('doctor_join_form') }}" method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="specialty">Specialty *</label>
+                    <select id="specialty" name="specialty" required>
+                        <option value="">Select Specialty</option>
+                        {% for s in specialties %}
+                            <option value="{{ s }}">{{ s }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+  <label for="registration_number">Registration Number *</label>
+  <input type="text" id="registration_number" name="registration_number" required>
+</div>
+<div class="form-group">
+  <label for="registration_year">Registration Year *</label>
+  <select id="registration_year" name="registration_year" required>
+    {% for year in range(2025, 1946, -1) %}
+      <option value="{{ year }}">{{ year }}</option>
+    {% endfor %}
+  </select>
+</div>
+
+                <div class="form-group">
+                    <label for="hospital">Hospital/Clinic *</label>
+                    <input type="text" id="hospital" name="hospital" required>
+                </div>
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <select id="city" name="city" required>
+                        <option value="">Select City</option>
+                        {% for c in cities %}
+                            <option value="{{ c }}">{{ c }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="address">Clinic Address *</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                <div class="form-group">
+                    <label for="languages">Languages Spoken *</label>
+                    <input type="text" id="languages" name="languages" placeholder="English, Hindi, ... " required>
+                </div>
+                <div class="form-group">
+                    <label for="consultation_fee">Consultation Fee (INR) *</label>
+                    <input type="number" min="0" id="consultation_fee" name="consultation_fee" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Contact Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact">Contact Number *</label>
+                    <input type="text" id="contact" name="contact" required>
+                </div>
+                <div class="form-group">
+                    <label for="profile_pic">Profile Picture</label>
+                    <input type="file" id="profile_pic" name="profile_pic" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="achievements">Achievements & Description</label>
+                    <textarea id="achievements" name="achievements" rows="3" placeholder="Brief summary, awards, description..."></textarea>
+                </div>
+                <button type="submit" class="register-btn">Send Request</button>
+            </form>
+        </div>
+        <div style="text-align:center;margin-top:15px;">
+            <a href="{{ url_for('choose_specialty') }}">&#8592; Back to Specialties</a>
+        </div>
+    </div>
+</body>
+</html>
+

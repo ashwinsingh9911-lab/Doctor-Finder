@@ -1,0 +1,30 @@
+[
+  {
+    "username": "ash",
+    "password": "scrypt:32768:8:1$6Ay3UPTJdFo3rf2M$2c8dff6a4c68ef25aa7816e5bd4e12010ba3ddd51a331387700e8ec2f5a5dc1d0d7f37ca8e3e01626cf14a3b34564b958090be62b5a9e2c9fdffccdb777da97a"
+  },
+  {
+    "username": "amr",
+    "password": "scrypt:32768:8:1$kSWLuUXiyw1aZlHA$0f88a842483ec7b456d94e2eb45e6e6ea2e648dcaca025b124fcfc6f3f4a88fa9952b047762f41a88c451387fed8cdae767003bde8d190b4900e7be469948c5c"
+  },
+  {
+    "username": "ash1",
+    "password": "scrypt:32768:8:1$4yvRrxXVxw659moA$42165d3caa8c7c455151283659e3e609b6167cc44e8084dcd2b4eb2f41f6e56c9063d07a873e525f4644bd2c194b53e7b5a900367c2ef835918cdc1f6911fe44"
+  },
+  {
+    "username": "amrita",
+    "password": "scrypt:32768:8:1$hzuNsGI55nSmcwXs$34f62dcaa662ca31cda8410c095ad8bf7628d493358ec877ffd4677a0028e971fb72c8ab3eeeb94b205961b4e9d440a8b615cacdd25a5b2a3228d3d5ebe121b1"
+  },
+  {
+    "username": "maya",
+    "password": "scrypt:32768:8:1$8aUMm27TWWhZNjrb$7197b05c455a9ed1998eac5de5d03a64f74555078f6bbf81c520d3789db216c96cf659d3d4b0a00471a1674afac3a82a3134f5935a65e9d05e6990e8210ecf5c"
+  },
+  {
+    "username": "aa",
+    "password": "scrypt:32768:8:1$aJkbwuLrBjZ94qyS$1ac4b2e09c456d1bb42e658f1e04cfc32a7452a3394172ac6c1634f982ecf4f61bee78d8e5c79880e7c413197a220ec25a69d0294262bfba23c9404675d0cd5f"
+  },
+  {
+    "username": "ashwin",
+    "password": "scrypt:32768:8:1$rctEztJ3FnFhdskg$cee870ad76a28529f453f6f28da444a94b22f18a1abc477229ace203f20626ea84e3501c364d5b2690080a3377fd95a622ad5eb659bc7677afaac8f7937ca05d"
+  }
+]

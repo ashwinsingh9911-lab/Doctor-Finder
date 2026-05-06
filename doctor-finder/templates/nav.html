@@ -1,0 +1,57 @@
+<style>
+  .navbar { display: flex; align-items: center; padding: 12px 24px; background: #009bd6; color: #fff; }
+  .navbar-logo { font-size: 1.4em; color: #fff; font-weight: bold; margin-right: auto; }
+  .nav-hamburger { font-size: 2em; background: none; border:none; color:#fff; cursor:pointer; margin-right: 16px; }
+  .nav-menu { display: none; position: absolute; top:58px; left:15px; background:#fff; color: #333; border-radius: 8px; box-shadow: 0 2px 14px #cce8f6; min-width: 180px; z-index:9999; }
+  .nav-menu a { display: block; padding: 13px 22px; text-decoration: none; color: #222; font-weight:500;}
+  .nav-menu a:hover { background: #eaf6fb; color:#009bd6;}
+  .nav-menu ul { padding: 0; margin: 0; list-style: none; }
+</style>
+
+<div class="navbar">
+  <button class="nav-hamburger" onclick="document.getElementById('menu').style.display = (document.getElementById('menu').style.display=='block')?'none':'block';">&#9776;</button>
+  <span class="navbar-logo">Doctor Finder</span>
+</div>
+
+<div id="menu" class="nav-menu">
+  <ul>
+   
+  
+{% if user_is_registered_doctor and session.get('doctor_id') %}
+<li><a href="{{ url_for('doctor_appointments', doctor_id=session.get('doctor_id')) }}">Booked Appointments</a></li>
+{% endif %}
+
+
+
+
+
+  {% if session.get('user') %}
+    <li><a href="{{ url_for('favorites') }}">Saved Doctors</a></li>
+    
+    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    {% if user_doctor %}
+      <li><a href="{{ url_for('doctor_profile_edit') }}">Profile</a></li>
+    {% elif user_request %}
+      <li><a href="{{ url_for('doctor_join_status') }}">Request Status: {{ user_request.status | capitalize }}</a></li>
+    {% else %}
+      <li><a href="{{ url_for('doctor_join_redirect') }}" style="font-weight:500;color:#009bd6;">Are you a doctor? Join us!</a></li>
+    {% endif %}
+  {% elif session.get('admin') %}
+    <li><a href="{{ url_for('admin_dashboard') }}">Admin Panel</a></li>
+    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+  {% else %}
+    <li><a href="{{ url_for('login') }}">Login</a></li>
+    <li><a href="{{ url_for('register') }}">Register</a></li>
+    <li><a href="{{ url_for('doctor_join_redirect') }}" style="font-weight:500;color:#009bd6;">Are you a doctor? Join us!</a></li>
+  {% endif %}
+    <li><a href="{{ url_for('choose_specialty') }}">Home</a></li>
+  </ul>
+</div>
+
+<script>
+  document.body.addEventListener('click', function(e) {
+    if(!e.target.classList.contains('nav-hamburger')) {
+      document.getElementById('menu').style.display='none';
+    }
+  });
+</script>

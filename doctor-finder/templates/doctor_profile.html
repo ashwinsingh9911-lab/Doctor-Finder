@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ doctor.name }} - Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+          body {
+            background: #00356a;
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .doctor-profile {
+            max-width: 440px;
+            margin: 32px auto 0 auto;
+            background: #fff;
+            border-radius: 18px;
+            border: 2px solid #b8deea;
+            box-shadow: 0 2px 14px #e6eff6;
+            padding: 32px 30px 24px 30px;
+            text-align: center;
+            word-break: break-word;
+        }
+        .doctor-profile img {
+            width: 94px;
+            height: 94px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 18px;
+            box-shadow: 0 1px 8px #cbe2f5;
+        }
+        .doctor-profile h2 {
+            margin-bottom: 8px;
+            color: #222;
+            font-size: 2em;
+        }
+        .pill {
+            display: inline-block;
+            margin: 2px 4px 8px 4px;
+            padding: 6px 16px;
+            font-size: 0.99em;
+            border-radius: 20px;
+            background: #eaf6fb;
+            color: #009bd6;
+        }
+        .pill-specialty { background: #ffe6f0; color: #ee2781; }
+        .pill-language { background: #e4ffe4; color: #328042; }
+        .doctor-profile p {
+            margin: 6px 0 0 0;
+            font-size: 1.04em;
+        }
+        .profile-address {
+            font-size: 1.02em;
+            color: #385a6c;
+            background: #f5fcff;
+            border-radius: 7px;
+            padding: 6px 12px;
+            margin: 8px auto 10px auto;
+            display: inline-block;
+            border: 1px solid #b8deea;
+            font-weight: 500;
+        }
+        .consult-btn, .details-btn, .btn {
+            display: inline-block;
+            margin-top: 21px;
+            padding: 12px 28px;
+            border-radius: 7px;
+            border: none;
+            background: #009bd6;
+            color: #fff;
+            font-size: 1.04em;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            margin-right: 8px;
+            transition: background 0.19s;
+        }
+        .consult-btn:hover, .details-btn:hover, .btn:hover {
+            background: #0075a5;
+        }
+        #moreDetails {
+            display: none;
+            background: #f0f7ff;
+            margin-top: 22px;
+            padding: 16px 10px;
+            border-radius: 8px;
+            box-shadow: 0 1px 8px #e3edf5;
+            color: #233;
+        }
+    </style>
+</head>
+<body>
+    <div class="doctor-profile">
+        <img src="{{ doctor.profile_pic or url_for('static', filename='default_doctor.svg') }}" alt="{{ doctor.name }}">
+        <h2>{{ doctor.name }}</h2>
+        <div class="pill pill-specialty">{{ doctor.specialty }}</div>
+        <div class="pill pill-language">{{ doctor.languages }}</div>
+        
+        <p><strong>Hospital:</strong> {{ doctor.hospital }}</p>
+        <p><strong>City:</strong> {{ doctor.city }}</p>
+        <p class="profile-address"><strong>Address:</strong> {{ doctor.address }}</p>
+        <p><strong>Consultation Fee:</strong>
+            <span style="color:#ee2781">₹{{ doctor.consultation_fee }}</span>
+        </p>
+        <p><strong>Email:</strong> {{ doctor.email }}</p>
+        <p><strong>Contact:</strong> {{ doctor.contact }}</p>
+        <form action="{{ url_for('save_doctor', doctor_id=doctor.id) }}" method="GET" style="margin-top:14px;">
+            <button type="submit" class="btn">
+                Save Doctor
+            </button>
+        </form>
+        <a href="{{ url_for('book_appointment', doctor_id=doctor.id) }}" class="btn book-appointment-btn" style="margin-top: 20px;">Book Appointment</a>
+
+        <button type="button" class="details-btn" onclick="toggleDetails()">More Details</button>
+        <div id="moreDetails">
+            <h4 style="color: #009bd6; margin-bottom:8px;">Achievements & Description</h4>
+            <p style="white-space: pre-line;">{{ doctor.achievements }}</p>
+        </div>
+    </div>
+    <div style="text-align:center;margin-top:15px;">
+        <a href="javascript:history.back()">&#8592; Back</a>
+    </div>
+    <script>
+        function toggleDetails() {
+            var details = document.getElementById('moreDetails');
+            details.style.display = (details.style.display === 'none' || details.style.display === '') ? 'block' : 'none';
+        }
+    </script>
+</body>
+</html>

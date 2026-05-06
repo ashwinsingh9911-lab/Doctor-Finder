@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Review Doctor Join Requests</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    
+    body {
+      background: #e7e7e7;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      padding: 24px;
+      color: #222;
+    }
+    h2 {
+      color: #009bd6;
+      margin-bottom: 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 2px 16px #e3edf5;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 1em;
+    }
+    th {
+      background: #f0f6fb;
+      color: #009bd6;
+    }
+    tr:hover {
+      background: #eaf6fb;
+    }
+    a.action-link {
+      color: #009bd6;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 12px;
+      transition: color 0.2s;
+      text-decoration: none;
+    }
+    a.action-link:hover {
+      color: #0075a5;
+      text-decoration: underline;
+    }
+    .no-requests {
+      padding: 20px;
+      text-align: center;
+      color: #888;
+      font-style: italic;
+    }
+    .back-link {
+      color: #009bd6;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>Review Doctor Join Requests</h2>
+  {% if requests %}
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Specialty</th>
+          <th>Registration Number</th>
+<th>Registration Year</th>
+
+          <th>City</th>
+          <th>Hospital</th>
+          <th>Fee (INR)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for request in requests %}
+        <tr>
+          <td>{{ request.name }}</td>
+          <td>{{ request.specialty }}</td>
+          <td>{{ request.registration_number }}</td>
+<td>{{ request.registration_year }}</td>
+
+          <td>{{ request.city }}</td>
+          <td>{{ request.hospital }}</td>
+          <td>{{ request.consultation_fee | round(2) }}</td>
+          <td>
+            <a href="{{ url_for('admin_approve_doctor', request_id=request.id) }}" class="action-link">Approve</a>
+            <a href="{{ url_for('admin_reject_doctor', request_id=request.id) }}" class="action-link">Reject</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <div class="no-requests">No pending doctor join requests.</div>
+  {% endif %}
+  <a href="{{ url_for('admin_dashboard') }}" class="back-link">← Back to Admin Dashboard</a>
+</body>
+</html>

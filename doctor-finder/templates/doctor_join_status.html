@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Doctor Join Request Status</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    body {
+      background: #00356a;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 30px;
+      color: #222;
+    }
+    h2 {
+      color: #009bd6;
+      margin-bottom: 24px;
+    }
+    .status-box {
+      background: #fff;
+      max-width: 480px;
+      padding: 24px 30px;
+      box-shadow: 0 2px 10px rgb(0 155 214 / 0.2);
+      border-radius: 12px;
+      font-size: 1.1em;
+      color: #444;
+    }
+    .status-label {
+      font-weight: 600;
+      color: #009bd6;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .status-pending {
+      color: #f0ad4e;
+      font-weight: 700;
+    }
+    .status-approved {
+      color: #28a745;
+      font-weight: 700;
+    }
+    .status-rejected {
+      color: #dc3545;
+      font-weight: 700;
+    }
+    a.back-link {
+      margin-top: 20px;
+      display: inline-block;
+      color: #009bd6;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a.back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>Doctor Join Request Status</h2>
+  <div class="status-box">
+    <div><span class="status-label">Name:</span> {{ request.name }}</div>
+    <div><span class="status-label">Specialty:</span> {{ request.specialty }}</div>
+    <div><span class="status-label">Status:</span> 
+      {% if request.status == 'pending' %}
+        <span class="status-pending">Pending</span>
+      {% elif request.status == 'approved' %}
+        <span class="status-approved">Approved</span>
+      {% elif request.status == 'rejected' %}
+        <span class="status-rejected">Rejected</span>
+      {% else %}
+        {{ request.status|capitalize }}
+      {% endif %}
+    </div>
+    <div><span class="status-label">Contact:</span> {{ request.contact }}</div>
+    <div><span class="status-label">Email:</span> {{ request.email }}</div>
+  </div>
+  <a href="{{ url_for('choose_specialty') }}" class="back-link">← Back to Website</a>
+</body>
+</html>
